@@ -28,7 +28,7 @@ class Config:
     DEVICE: ClassVar[str] = "cuda" if torch.cuda.is_available() else "cpu"
     DTYPE: ClassVar[torch.dtype] = torch.float16 if DEVICE == "cuda" else torch.float32
 
-    OUT_CSV: ClassVar[str] = "results.csv"
+    OUT_CSV: ClassVar[str] = "results" / "raw" / "new_run_results.csv"
 
 
 @dataclass(frozen = True)
@@ -63,7 +63,7 @@ class Model:
 
     def __init__(self, model_id: str):
         self.model = (
-            AutoModelForCausalLM.from_pretrained(model_id, dtype=Config.DTYPE)
+            AutoModelForCausalLM.from_pretrained(model_id, dtype = Config.DTYPE)
             .to(Config.DEVICE)
             .eval()
         )
