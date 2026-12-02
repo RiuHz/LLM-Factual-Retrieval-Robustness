@@ -3,9 +3,6 @@ import pandas
 
 dataframe = pandas.read_csv("results.csv")
 
-OUTPUT_DIR = "results" / "tables"
-
-
 def normalize_length(length):
     if 250 <= length <= 260:
         return 256
@@ -34,7 +31,7 @@ for distractor in distractor_types:
 
 results = pandas.DataFrame(results)
 
-results.to_csv(OUTPUT_DIR / "Model accuracy on Distractors.csv")
+results.to_csv("Model accuracy on Distractors.csv")
 
 # Analyze accuracy on competing projects
 
@@ -52,7 +49,7 @@ analysis = (
 analysis["Accuracy (%)"] = analysis["mean"] * 100
 analysis = analysis.drop(columns = ["mean"])
 
-analysis.to_csv(OUTPUT_DIR / "Model accuray on Competing Projects.csv", index = False)
+analysis.to_csv("Model accuray on Competing Projects.csv", index = False)
 
 # Analyze error percetange on competing projectss
 
@@ -65,4 +62,4 @@ error_distribution = (
     .unstack(fill_value=0)
 )
 
-error_distribution.round(2).to_csv(OUTPUT_DIR / "Model error percentage on Competing Projects.csv")
+error_distribution.round(2).to_csv("Model error percentage on Competing Projects.csv")
