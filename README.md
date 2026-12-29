@@ -86,15 +86,15 @@ The figures below are generated from the project's result tables.
 
 ### Accuracy by context condition
 
-![Retrieval accuracy by context condition](results/figures/accuracy_by_condition.png)
+![Retrieval accuracy by context condition](figures/accuracy_by_condition.png)
 
 ### Accuracy by context length and target position
 
-![Accuracy by context length and target position](results/figures/accuracy_by_length_position.png)
+![Accuracy by context length and target position](figures/accuracy_by_length_position.png)
 
 ### Error type distribution
 
-![Error type distribution](results/figures/error_type_distribution.png)
+![Error type distribution](figures/error_type_distribution.png)
 
 
 ### Interpretation
