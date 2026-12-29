@@ -58,7 +58,9 @@ Incorrect outputs are classified in `main.py` as:
 - **Absent:** the returned output does not occur in the document.
 - **In Name Error:** the returned output occurs in the target project's identifier/name.
 - **Format:** the returned output is not four characters long.
-- **Distractor Code:** the returned output is present in the document but is not the target code and does not match the preceding categories.
+- **Distractor Code:** the returned output appears in the document, is not the target code, and does not match the preceding categories; it is therefore treated as a distractor code.
+
+**Important:** a more in-depth error analysis would have been possible, but to keep the evaluation feasible on limited hardware while focusing on accuracy, the *Distractor Code* category relies on this heuristic assumption.
 
 The classification follows the order implemented in `check_output()`; the categories are intended as descriptive error labels for this benchmark.
 
@@ -157,9 +159,9 @@ Run from the repository root so the relative template paths resolve correctly:
 python main.py
 ```
 
-The script evaluates both models across the free, neutral-prose, and competing-project conditions. It writes a new `results.csv` in the repository root and flushes rows as the run progresses.
+The script evaluates both models across the free, neutral-prose, and competing-project conditions. It writes a new `results.csv` in `results/raw/` and flushes rows as the run progresses.
 
-**Important:** running `main.py` overwrites an existing root-level `results.csv`. The archived results are stored separately at `results/raw/results.csv`; keep a backup before starting a new run.
+**Important:** running `main.py` overwrites an existing `results/raw/results.csv` where archived results are stored, keep a backup before starting a new run.
 
 ## Reproduce the aggregate analysis
 
@@ -169,7 +171,9 @@ The script evaluates both models across the free, neutral-prose, and competing-p
 python results.py
 ```
 
-The analysis produces accuracy by distractor type, accuracy by nominal context length and target position for competing records, and the distribution of error categories. The supplied aggregate tables from the archived run are preserved under `results/tables/`.
+The analysis produces accuracy by distractor type, accuracy by nominal context length and target position for competing records, and the distribution of error categories.
+
+**Important:** the supplied aggregate tables from the archived run are preserved under `results/tables/`, keep a backup before starting a new run.
 
 ## Data and reproducibility notes
 
