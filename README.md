@@ -181,7 +181,7 @@ The analysis produces accuracy by distractor type, accuracy by nominal context l
 - `results/raw/results.csv` contains one row per model evaluation, including the prompt-token count, target position, expected code, model output, correctness flag, and error label.
 - The context lengths in the raw CSV are measured token counts for the complete formatted prompt. The `~256`, `~1,024`, and `~4,096` labels refer to nominal template-length conditions.
 - The current implementation defines the target identifiers and codes directly in `main.py` and uses greedy decoding.
-- Exact outputs can still depend on the installed versions of PyTorch/Transformers, hardware, and model files. The dependency file currently lists packages without pinned versions.
+- Exact outputs can still depend on the installed versions of PyTorch/Transformers, hardware, and model files.
 
 ## Authors
 
